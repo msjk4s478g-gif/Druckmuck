@@ -589,10 +589,8 @@ async function connect(){
   if(!navigator.bluetooth){ alert('Bluetooth geht hier nicht.\n\nÖffne diese Seite in der App „Bluefy" (kostenlos im App Store).'); return; }
   try{
     status('Suche Drucker…');
-    dev=await navigator.bluetooth.requestDevice({
-      filters:[{namePrefix:'T02'},{namePrefix:'Mr.in'},{namePrefix:'Phomemo'},{namePrefix:'M02'},{services:[SERVICES[0]]}],
-      optionalServices:SERVICES
-    });
+    // Alle Bluetooth-Geräte anzeigen – der T02 meldet sich nicht immer unter dem Namen "T02"
+    dev=await navigator.bluetooth.requestDevice({ acceptAllDevices:true, optionalServices:SERVICES });
     dev.addEventListener('gattserverdisconnected',()=>{ chr=null; ui(); status('Verbindung getrennt.'); });
     status('Verbinde mit '+(dev.name||'Drucker')+'…');
     const srv=await dev.gatt.connect();
